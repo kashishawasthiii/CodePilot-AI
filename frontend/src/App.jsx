@@ -95,19 +95,53 @@ function App() {
 
       </div>
 
-      {result && (
+      {/* ========================= */}
+      {/* Syntax Error Box */}
+      {/* ========================= */}
+
+      {result?.has_error && (
+
+        <div
+          className="result"
+          style={{
+            border: "2px solid #ef4444",
+            background: "#2b0b0b"
+          }}
+        >
+
+          <h2>❌ Syntax Error Detected</h2>
+
+          <p>
+            <strong>Error :</strong> {result.error_message}
+          </p>
+
+          <p>
+            <strong>Line Number :</strong> {result.line_number}
+          </p>
+
+          <p>
+            Please fix the syntax error and analyze again.
+          </p>
+
+        </div>
+
+      )}
+
+      {/* ========================= */}
+      {/* Success Result */}
+      {/* ========================= */}
+
+      {result && !result.has_error && (
 
         <div className="result">
 
           <h2>📄 Analysis Report</h2>
 
           <p>
-
-            <strong>Status :</strong>
-
-            {result.status}
-
+            <strong>Status :</strong> {result.status}
           </p>
+
+          <hr />
 
           <h3>📊 Complexity Analysis</h3>
 
@@ -121,7 +155,12 @@ function App() {
 
           <p><strong>If Statements :</strong> {result.complexity.if_statements}</p>
 
-          <p><strong>Complexity Score :</strong> {result.complexity.complexity_score}</p>
+          <p>
+            <strong>Complexity Score :</strong>{" "}
+            {result.complexity.complexity_score}/10
+          </p>
+
+          <hr />
 
           <h3>🤖 AI Review</h3>
 
